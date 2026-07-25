@@ -149,6 +149,22 @@ export function createStore(ctx) {
     }
   }
 
+  // AJUSTE (auditoría de seguridad): la `categoria` de cada ítem del inventario del Puesto y de
+  // cada pedido es un string LIBRE del save (isValidInventory/isValidStallOrders solo exigen
+  // `typeof === 'string'`, save.js es agnóstico de balance). Hoy toda ruta de render la resuelve
+  // contra `itemsData.rarities` con fallback seguro (StallView.renderInventory/renderOrders), pero
+  // esa invariante es implícita: una vista futura que interpole `categoria` cruda reintroduciría
+  // XSS almacenado (state → innerHTML). Se sanea al cargar contra la data real —mismo patrón que
+  // sanitizeLegendariesFound/sanitizeContainerRefs, descartar referencia muerta, no "reparar"—.
+  // Las 8 rarezas son ids estables (nunca cambian, ni con Mudanza de Galaxia), así que un save
+  // legítimo jamás pierde loot: solo se filtra una categoría inexistente (manipulación). Los
+  // pedidos filtrados los repone rotateStallOrders a 2 activos en la próxima rotación.
+  const rarityIds = new Set(itemsData.rarities.map((r) => r.id));
+  function sanitizeStallCategories() {
+    state.inventory = state.inventory.filter((entry) => rarityIds.has(entry.categoria));
+    state.stallOrders = state.stallOrders.filter((order) => rarityIds.has(order.categoria));
+  }
+
   // Ronda 16: mapa `containerId -> { nombreEspañol -> id }` construido desde la data TODAVÍA en
   // español (antes de cualquier applyDataLanguage) — lo usa la migración v6->v7 de itemsFoundByItem
   // para remapear claves de saves viejos sin perder la colección.
@@ -163,6 +179,7 @@ export function createStore(ctx) {
   let state = loadState();
   sanitizeLegendariesFound();
   sanitizeSpecializationAndChallenge();
+  sanitizeStallCategories();
   let pendingDig = null;
   let offlineSummary = null;
   let newAchievements = [];
@@ -703,6 +720,7 @@ export function createStore(ctx) {
         state = result.state;
         sanitizeLegendariesFound();
         sanitizeSpecializationAndChallenge();
+        sanitizeStallCategories();
         pendingDig = null;
         runAchievements();
         runStory();
