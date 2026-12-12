@@ -1,6 +1,9 @@
 # Agentes de desarrollo — Dumpster Empire
 
-Esta carpeta contiene un **prompt por agente ejecutor** (Sonnet 5.0 medium). Cada agente cubre una
+> **Historial (dic 2026).** Todas las fases (agentes S a 11) y las rondas hasta la 33 están
+> cerradas y mergeadas. Los prompts se conservan porque el código los cita; no se ejecutan más.
+
+Esta carpeta contiene un **prompt por agente ejecutor**. Cada agente cubre una
 **fase** del roadmap de `DESARROLLO.md`. Se ejecutan **en orden**: un agente no empieza hasta que el
 anterior cerró su Definition of Done (DoD).
 
@@ -28,13 +31,13 @@ orden de ejecución. Los Agentes S y 0–4 ya están cerrados.
 | **2** | 2 | Juego jugable modular | ✅ hecho | 1 |
 | **3** | 3 | Cerrar huecos de UI del PLAN | ✅ hecho | 2 |
 | **4** | 4 | Pulido visual (primer pase) | ✅ hecho | 3 |
-| **5** | 5 | Fixes de UX (PLAN §11.1) | ⬜ | 4 |
-| **6** | 6 | Mecánicas de contenido (engine+data, §11.2–11.7) | ⬜ | 4 |
-| **7** | 7 | UI de mecánicas nuevas (INDEX, inicio, prestigio real) | ⬜ | 6 |
-| **8** | 8 | Re-anclaje visual a "The Workshop" (§5.3) | ⬜ | 7 |
-| **9** | 9 | Pase de balance | ⬜ | 6, 7, 8 |
-| **10** | 10 | Empaquetado Steam | ⬜ | 9 |
-| **11** | 11 | Auditoría final + QA | ⬜ | 10 |
+| **5** | 5 | Fixes de UX (PLAN §11.1) | ✅ hecho | 4 |
+| **6** | 6 | Mecánicas de contenido (engine+data, §11.2–11.7) | ✅ hecho | 4 |
+| **7** | 7 | UI de mecánicas nuevas (INDEX, inicio, prestigio real) | ✅ hecho | 6 |
+| **8** | 8 | Re-anclaje visual a "The Workshop" (§5.3) | ✅ hecho | 7 |
+| **9** | 9 | Pase de balance | ✅ hecho | 6, 7, 8 |
+| **10** | 10 | Empaquetado Steam | ✅ hecho | 9 |
+| **11** | 11 | Auditoría final + QA | ✅ hecho | 10 |
 
 **Paralelización:** el Agente 5 (solo `ui/*`) puede solaparse con el arranque del Agente 6 (engine/
 data), porque tocan archivos distintos. 7 y 8 dependen de 6; 9 depende de 6/7/8; 10 de 9; 11 último.

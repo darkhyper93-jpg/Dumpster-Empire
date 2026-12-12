@@ -1,5 +1,10 @@
 # ROADMAPv3.md — Rondas 15-18: contenido nuevo, inglés completo, pulido y release
 
+> **CERRADO (dic 2026).** Las rondas 15 a 18 están mergeadas en `main`. Este documento se
+> conserva como especificación, porque el código cita sus secciones. Sus reglas para el agente
+> ejecutor (TDD con tests en rojo primero, orden de rondas, no usar `gh`) ya no se aplican: las
+> reglas vigentes están en `CLAUDE.md`.
+
 > **Para el agente ejecutor.** Este plan cubre CUATRO rondas que se ejecutan EN ORDEN, cada una
 > en su propia rama con su propio PR (el usuario mergea entre rondas). NO empieces la 16 sin que
 > la 15 esté mergeada en main (la traducción de la 16 cubre el contenido que crea la 15), ni la
