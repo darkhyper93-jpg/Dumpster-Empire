@@ -1,5 +1,5 @@
 # DUMPSTER EMPIRE — CLAUDE.md
-# Instrucciones de comportamiento para agentes de IA (ejecutores: Sonnet 5.0 medium)
+# Instrucciones de comportamiento para agentes de IA
 # Fuente de verdad del proyecto: PLAN.md (léelo primero, siempre)
 # Plan de ejecución y arquitectura: DESARROLLO.md
 
@@ -104,7 +104,7 @@ debe ser proporcional al del problema.
 ## LO QUE NUNCA DEBÉS HACER
 
 - No usar **emojis** como íconos (ni en data, ni en UI). Se usan íconos SVG propios o Material
-  Symbols, coherentes con el estilo Stitch. El prototipo actual usa emojis; hay que reemplazarlos.
+  Symbols, coherentes con el estilo Stitch.
 - No meter **cálculos de economía en la UI**. Las fórmulas viven solo en `packages/engine`.
 - No hacer que la **UI mute el estado directamente**. Se despachan acciones al engine.
 - No introducir un **framework** (React/Vue/Svelte) ni un **bundler** para `apps/game`. El juego

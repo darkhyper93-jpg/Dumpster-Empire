@@ -1,5 +1,10 @@
 # ROADMAPv4.md — Rondas 21-33: limpieza, Puesto de Chatarra, NPCs, estética, lategame infinito, dificultad y pantalla de inicio
 
+> **CERRADO (dic 2026).** Las rondas 21 a 33 están mergeadas en `main`. Este documento se
+> conserva como especificación, porque el código cita sus secciones. Sus reglas para el agente
+> ejecutor (TDD con tests en rojo primero, orden de rondas, no usar `gh`) ya no se aplican: las
+> reglas vigentes están en `CLAUDE.md`.
+
 > **Actualizado el 2026-07-19 (durante la ronda 31), por decisión del usuario.** Sobre el plan
 > vigente se agregan DOS cosas y se corre la numeración del cierre: (1) a la **ronda 31** se le
 > suma la mecánica de **trampa simultánea con items + crédito parcial** (manual y robot) — ver
